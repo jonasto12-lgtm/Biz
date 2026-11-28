@@ -64,7 +64,7 @@ async function streamChat(payload, out) {
   }
   const reader = res.body.getReader();
   const dec = new TextDecoder();
-  let buf = "", text = "";
+  let buf = "", text = "", err = null;
   for (;;) {
     const { value, done } = await reader.read();
     if (done) break;
@@ -77,10 +77,12 @@ async function streamChat(payload, out) {
       if (ev.t === "text") { text += ev.v; out.textContent = text; }
       else if (ev.t === "status") out.textContent = text + "\n\n" + ev.v;
       else if (ev.t === "proposal") showProposal(ev.v);
-      else if (ev.t === "error") bubble("error", ev.v);
+      else if (ev.t === "error") err = ev.v;
     }
   }
+  if (err && !text) throw new Error(err); // no empty reply bubble; the failed turn is dropped from history
   out.textContent = text || "(no text reply)";
+  if (err) bubble("error", err);
   return text;
 }
 
