@@ -1,0 +1,9 @@
+/* Example: color tokens, light and dark, contrast-checked */
+:root {
+  --bg: #f7f8fa; --surface: #ffffff; --text: #0b1220; --muted: #4a5568;
+  --accent: #0a58ca; --good: #146c43; --warn: #8a5a00; --bad: #b02a37;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0b1220; --surface: #141c2e; --text: #eef2f8; --muted: #a9b4c7;
+          --accent: #6ea8fe; --good: #75d6a2; --warn: #ffcf6b; --bad: #ff8a95; }
+}

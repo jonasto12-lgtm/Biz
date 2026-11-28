@@ -1,0 +1,5 @@
+# Market multiples (sourced)
+
+- BizBuySell 2025 Year in Review: median sale price $350,000; median cash flow $158,950; median revenue $703,000; average cash-flow multiple 2.61x; revenue multiple 0.69x; 94% sale-to-ask; 170 median days to close. https://www.bizbuysell.com/blog/2025-year-in-review/
+- BizBuySell industry multiples (SDE-based, Q3 2021-Q2 2026), all-sector average 2.58x: Service 2.61x, Online/Tech 3.28x, Wholesale/Distribution 2.93x, Manufacturing 3.04x, Transportation/Storage 1.95x, Building/Construction 2.65x, Health Care 2.72x. BizBuySell says not to rely on these for a specific business. https://www.bizbuysell.com/learning-center/industry-valuation-multiples/
+- Buyer background for operator fit: Navy aviation electronics technician (avionics troubleshooting, calibration, 120+ systems), Northrop Grumman F-35 radar test technician, Booz Allen IT and supply-chain PM (AWS, FDA CDRH supply-chain resilience), PMP, MS Supply Chain Management, BS Information Systems. South Florida based (Lantana); hybrid or remote preferred.

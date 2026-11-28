@@ -1,0 +1,8 @@
+# Example netlify.toml (no secrets here: variables in this file are not available to functions)
+[build]
+  publish = "public"
+  command = "node scripts/check-headers.mjs"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

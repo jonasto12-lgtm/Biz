@@ -1,0 +1,6 @@
+# 13 CFR 128 and IRS ROBS facts (sourced)
+
+- 128.202: service-disabled veterans must "unconditionally and directly own at least 51 percent"; direct means "not through another business entity or trust (including an ESOP)". Corporations: 51% of all outstanding stock and of each class of voting stock; 51% of profit distributions. https://www.law.cornell.edu/cfr/text/13/128.202
+- 128.203: veteran controls long-term decisions and day-to-day operations; holds the highest officer position; "generally must devote full time to the business concern during its normal hours of operations"; a non-veteran may not earn more than the veteran CEO unless commercially reasonable. https://www.law.cornell.edu/cfr/text/13/128.203
+- VetCert: at least 5% of federal contracting dollars a year go to certified SDVOSBs; VA sets aside at least 7%. Register in SAM.gov; apply in MySBA Certifications. https://veterans.certify.sba.gov/
+- IRS ROBS: the plan uses rollover assets to buy the C corporation's stock. Issues: prohibited transactions, stock valuation, promoter fees, Form 1099-R, the annual Form 5500 is still required, and excluding later employees from the plan may violate qualification rules. https://www.irs.gov/retirement-plans/rollovers-as-business-start-ups-compliance-project

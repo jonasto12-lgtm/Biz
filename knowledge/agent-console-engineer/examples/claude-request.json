@@ -1,0 +1,20 @@
+{
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 2000,
+  "stream": true,
+  "system": "<contents of .claude/agents/deal-analyst.md body + knowledge notes>",
+  "tools": [{
+    "name": "propose_change",
+    "description": "Propose a full new version of one file. The owner must approve before it is committed.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": { "type": "string" },
+        "content": { "type": "string" },
+        "summary": { "type": "string" }
+      },
+      "required": ["path", "content", "summary"]
+    }
+  }],
+  "messages": [{ "role": "user", "content": "Make SDE under $150k show a clearer warning." }]
+}

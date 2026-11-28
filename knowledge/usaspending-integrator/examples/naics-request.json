@@ -1,0 +1,10 @@
+{
+  "filters": {
+    "time_period": [{ "start_date": "2025-10-01", "end_date": "2026-09-30" }],
+    "naics_codes": { "require": ["811210"] },
+    "award_type_codes": ["A", "B", "C", "D"]
+  },
+  "category": "naics",
+  "limit": 5,
+  "page": 1
+}
