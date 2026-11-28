@@ -1,0 +1,20 @@
+{
+  "name": "business-deal-analyzer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Installable PWA that scores business-for-sale listings for an SDVOSB, ROBS and SBA 7(a) buyer.",
+  "scripts": {
+    "build": "node scripts/build-agents.mjs && node scripts/check-secrets.mjs",
+    "test": "node --test tests/unit/*.test.mjs tests/functions/*.test.mjs",
+    "test:e2e": "node --test --test-concurrency=1 tests/e2e/*.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.7.0",
+    "@netlify/blobs": "11.1.9"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0"
+  },
+  "engines": { "node": ">=20" }
+}

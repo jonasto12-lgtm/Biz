@@ -1,0 +1,12 @@
+# Netlify config. No secrets here: variables declared in this file are not available to functions.
+# Set SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, ANTHROPIC_API_KEY and GITHUB_TOKEN in the Netlify UI.
+[build]
+  publish = "public"
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

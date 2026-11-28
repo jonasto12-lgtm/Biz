@@ -17,7 +17,7 @@ Phone / browser (installed PWA)
  │
  └─ fetch /api/* ──▶ Netlify Functions (netlify/functions/, Node, modern syntax)
         ├─ govcon.mjs           POST: NAICS → USAspending (3–5 calls) → cached summary
-        ├─ deals.mjs            GET/POST/DELETE saved deals for the signed-in user
+        ├─ config.mjs, me.mjs   public Supabase settings; caller's role
         ├─ agents-list.mjs      GET: parse .claude/agents/*.md front matter
         ├─ agent-chat.mjs       POST: streamed Claude Messages API reply
         ├─ agent-propose.mjs    POST: agent returns a diff for allow-listed paths
@@ -78,7 +78,7 @@ Two options were compared:
 | Supabase `deals` table with RLS (`user_id = auth.uid()`) | Real per-user privacy, works across devices, same login as the Agent Console | Needs the Supabase project (already required for login) |
 | Netlify Blobs keyed by user id | No extra schema | We would have to enforce ownership ourselves in every function |
 
-**Decision: Supabase `deals` table** with row-level security. Columns: `id`, `user_id`, `title`, `url`, `inputs jsonb`, `result jsonb`, `score`, `created_at`. Guests can analyze without saving; results stay in `localStorage` on that device only.
+**Decision: Supabase `deals` table** with row-level security, read and written straight from the browser with supabase-js (RLS is the guard, so no extra function is needed). Columns: `id`, `user_id`, `title`, `url`, `inputs jsonb`, `result jsonb`, `score`, `created_at`. Guests can analyze without saving; results stay in `localStorage` on that device only.
 
 ## Data flow for one analysis
 
@@ -86,7 +86,7 @@ Two options were compared:
 2. `scoring.js` and `sba.js` compute the multiple, flags, ADS, DSCR and a provisional score instantly.
 3. `govcon.js` POSTs `{ naics }` to `/api/govcon`; the function returns the cached or fresh rating.
 4. The score updates with the GovCon factor; the result card shows the "not legal or financial advice" notice.
-5. If signed in, "Save deal" POSTs to `/api/deals` with the Supabase access token; the function verifies it before writing.
+5. If signed in, "Save deal" inserts into the Supabase `deals` table with the user's session; RLS only allows rows where `user_id = auth.uid()`. Guests save to this device only.
 
 ## Environment variables
 

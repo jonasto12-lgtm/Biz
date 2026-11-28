@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Agents · Deal Analyzer</title>
+  <meta name="description" content="Buy-side screening for SDVOSB, ROBS and SBA 7(a) acquisitions.">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Deal Analyzer">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/"><img src="/icons/icon-192.png" alt="" width="28" height="28">Deal Analyzer</a>
+      <nav class="main" aria-label="Main">
+        <a href="/">Analyze</a>
+        <a href="/deals.html">Saved</a>
+        <a href="/how-it-works.html">How it works</a>
+        <a href="/resources.html">Resources</a>
+        <a href="/agents.html" aria-current="page">Agents</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+
+    <h1>Agent Console</h1>
+    <p class="lede">Chat with the team that built this app. An agent can propose a code change; nothing reaches GitHub until you review the diff and click Approve, which commits to main and redeploys the site. Super admin only.</p>
+    <div class="card" id="auth-box"></div>
+    <div id="console" hidden>
+      <div class="grid">
+        <section class="card" aria-labelledby="agents-title">
+          <h2 id="agents-title">Agents</h2>
+          <p id="ready" class="muted"></p>
+          <ul class="agent-list" id="agent-list"></ul>
+        </section>
+        <section class="card" aria-labelledby="chat-title">
+          <h2 id="chat-title">Chat</h2>
+          <p class="muted" id="chat-with">Pick an agent.</p>
+          <div class="chatlog" id="chatlog" aria-live="polite"></div>
+          <form id="chat-form" class="mt">
+            <label for="file">File to work on <span class="hint">optional, e.g. public/js/scoring.js</span></label>
+            <input type="text" id="file" name="file" autocomplete="off" spellcheck="false">
+            <label for="prompt" class="mt">Message</label>
+            <textarea id="prompt" name="prompt" required maxlength="8000"></textarea>
+            <label class="check"><input type="checkbox" id="long"> Long job (runs in the background, up to 15 minutes)</label>
+            <div class="row"><button type="submit" class="btn-primary" id="send" disabled>Send</button><button type="button" class="btn-secondary" id="clear-chat">New chat</button></div>
+          </form>
+        </section>
+      </div>
+      <section class="card" id="proposal" hidden aria-labelledby="proposal-title">
+        <h2 id="proposal-title">Proposed change</h2>
+        <p id="proposal-meta"></p>
+        <pre class="diff" id="diff" tabindex="0" aria-label="Diff of the proposed change"></pre>
+        <div class="row mt"><button class="btn-primary" id="approve">Approve and commit to main</button><button class="btn-danger" id="reject">Reject</button></div>
+        <p id="proposal-status" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <footer class="foot">
+    <p>Not legal or financial advice. Verify current SBA rules, rates and VetCert eligibility with a lender, a ROBS provider and an attorney. Federal data from USAspending.gov.</p>
+  </footer>
+  <script type="module" src="/js/ui.js"></script>
+  <script type="module" src="/js/agents-page.js"></script>
+</body>
+</html>

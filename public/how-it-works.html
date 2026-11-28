@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How it works · Deal Analyzer</title>
+  <meta name="description" content="Buy-side screening for SDVOSB, ROBS and SBA 7(a) acquisitions.">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Deal Analyzer">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/"><img src="/icons/icon-192.png" alt="" width="28" height="28">Deal Analyzer</a>
+      <nav class="main" aria-label="Main">
+        <a href="/">Analyze</a>
+        <a href="/deals.html">Saved</a>
+        <a href="/how-it-works.html" aria-current="page">How it works</a>
+        <a href="/resources.html">Resources</a>
+        <a href="/agents.html">Agents</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+
+    <h1>How the verdict is built</h1>
+    <div class="card prose">
+      <h2>The buy box</h2>
+      <ul>
+        <li><strong>Price cap $2M (hard).</strong> Anything above is shown as a near-miss with the score capped at 5.</li>
+        <li><strong>3.5x SDE or EBITDA.</strong> Asks above that are flagged. BizBuySell's 2025 average cash-flow multiple was 2.61x.</li>
+        <li><strong>SDE floor about $150k.</strong> Below that, debt service plus your salary rarely fit; the score is capped at 4.</li>
+      </ul>
+      <h2>Financing</h2>
+      <p>SBA 7(a), 10 years, WSJ Prime (7.00%) + 2.75% = 9.75%, at least a 10% equity injection. A seller note counts toward the injection only if it is on full standby for the life of the loan, and only up to 5% of the project. Payment = L·r / (1 − (1 + r)<sup>−n</sup>). DSCR = (SDE − your salary − capex) ÷ annual debt service. Lenders usually want at least 1.25x.</p>
+      <h2>Fit score (1 to 10)</h2>
+      <p>Archetype 15%, operator fit 15%, valuation 15%, DSCR 15%, GovCon potential 10%, remote or hybrid 10%, customer concentration 10%, ROBS fit 5%, assumable debt 5%. Score 8+ under $2M and at or under 3.5x triggers a "really good" alert with a funding stack.</p>
+      <h2>GovCon potential</h2>
+      <p>For the listing's NAICS code, the app pulls last fiscal year's federal contract obligations from USAspending.gov: total dollars, the SDVOSB set-aside share, the small-business set-aside share, the number of awards and how concentrated the buying agencies are. That becomes a 0-100 score: High 70+, Med 40-69, Low under 40. For commercial businesses, it never raises what the deal is worth: value is on commercial cash flow only.</p>
+      <h2>ROBS and SDVOSB</h2>
+      <p>SDVOSB VetCert needs at least 51% <em>direct</em> and unconditional ownership by the service-disabled veteran, who must be the highest officer and work full time (13 CFR 128.202 and 128.203). In a standard ROBS the retirement plan owns the C corporation's stock, which may not count as direct ownership. Confirm the cap table with a ROBS provider and a VetCert-experienced attorney.</p>
+      <p class="notice">Not legal or financial advice.</p>
+    </div>
+  </main>
+  <footer class="foot">
+    <p>Not legal or financial advice. Verify current SBA rules, rates and VetCert eligibility with a lender, a ROBS provider and an attorney. Federal data from USAspending.gov.</p>
+  </footer>
+  <script type="module" src="/js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Analyze a deal · Deal Analyzer</title>
+  <meta name="description" content="Buy-side screening for SDVOSB, ROBS and SBA 7(a) acquisitions.">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Deal Analyzer">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/"><img src="/icons/icon-192.png" alt="" width="28" height="28">Deal Analyzer</a>
+      <nav class="main" aria-label="Main">
+        <a href="/" aria-current="page">Analyze</a>
+        <a href="/deals.html">Saved</a>
+        <a href="/how-it-works.html">How it works</a>
+        <a href="/resources.html">Resources</a>
+        <a href="/agents.html">Agents</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+
+    <h1>Is this deal worth a look?</h1>
+    <p class="lede">Paste a business-for-sale listing or type the numbers. You get a fit score, the implied multiple, your SBA 7(a) payment and DSCR, ROBS and SDVOSB checks, and GovCon potential from live federal spending data.</p>
+    <p class="install-hint card" id="install-hint" hidden></p>
+    <div class="grid">
+      <form class="card" id="deal-form" novalidate>
+        <fieldset>
+          <legend>Paste a listing (optional)</legend>
+          <label for="paste" class="sr-only">Listing text</label>
+          <textarea id="paste" placeholder="Asking Price: $1,250,000&#10;Cash Flow (SDE): $412,000&#10;Gross Revenue: $2.1M&#10;Location: Tampa, FL"></textarea>
+          <div class="row mt"><button type="button" class="btn-secondary" id="fill">Fill the form from this text</button><span id="fill-status" class="muted" role="status"></span></div>
+        </fieldset>
+        <fieldset>
+          <legend>Listing</legend>
+          <div class="fields">
+            <div><label for="title">Business name or title</label><input type="text" id="title" name="title" autocomplete="off"></div>
+            <div><label for="url">Listing link</label><input type="url" id="url" name="url" autocomplete="off"></div>
+            <div><label for="price">Asking price<span class="hint">$, required</span></label><input type="text" inputmode="decimal" autocomplete="off" id="price" name="price"></div>
+            <div><label for="revenue">Revenue<span class="hint">$ per year</span></label><input type="text" inputmode="decimal" autocomplete="off" id="revenue" name="revenue"></div>
+            <div><label for="sde">SDE (cash flow)<span class="hint">$ per year</span></label><input type="text" inputmode="decimal" autocomplete="off" id="sde" name="sde"></div>
+            <div><label for="ebitda">EBITDA<span class="hint">$ per year, if given</span></label><input type="text" inputmode="decimal" autocomplete="off" id="ebitda" name="ebitda"></div>
+            <div><label for="industry">Industry<span class="hint">e.g. avionics repair, 3PL</span></label><input type="text" id="industry" name="industry" autocomplete="off"></div>
+            <div><label for="naics">NAICS code<span class="hint">2 to 6 digits, for GovCon data</span></label><input type="text" id="naics" name="naics" autocomplete="off"></div>
+            <div><label for="location">Location</label><input type="text" id="location" name="location" autocomplete="off"></div>
+          </div>
+          <label class="check"><input type="checkbox" id="florida" name="florida"> In Florida (South Florida preferred)</label>
+        </fieldset>
+        <fieldset>
+          <legend>Deal shape</legend>
+          <div class="fields">
+            <div><label for="archetype">Archetype</label><select id="archetype" name="archetype">
+              <option value="">No clear archetype</option>
+              <option value="1">1. Maturing or distressed gov contractor</option>
+              <option value="2">2. Assumable SBA EIDL or equipment debt</option>
+              <option value="3">3. Mission-critical supply chain, defense, regulated</option>
+              <option value="4">4. GovCon-ready commercial business</option>
+            </select></div>
+            <div><label for="onsite">Owner on site?</label><select id="onsite" name="onsite">
+              <option value="">Unknown</option>
+              <option value="remote">Can run remotely</option>
+              <option value="hybrid">Hybrid (manager in place)</option>
+              <option value="onsite-local">Full time on site, near you</option>
+              <option value="onsite-distant">Full time on site, distant</option>
+            </select></div>
+            <div><label for="topCustomerPct">Top customer or agency<span class="hint">% of revenue</span></label><input type="text" inputmode="decimal" autocomplete="off" id="topCustomerPct" name="topCustomerPct"></div>
+            <div><label for="operatorFitOverride">Your operator fit<span class="hint">1 to 10, leave blank to auto-rate</span></label><input type="text" inputmode="decimal" autocomplete="off" id="operatorFitOverride" name="operatorFitOverride"></div>
+          </div>
+          <label class="check"><input type="checkbox" id="assumableDebt" name="assumableDebt"> Has assumable low-rate EIDL or equipment debt</label>
+          <label class="check"><input type="checkbox" id="realEstateHeavy" name="realEstateHeavy"> Real-estate heavy (harder for ROBS)</label>
+          <label class="check"><input type="checkbox" id="passive" name="passive"> Passive or absentee (ROBS needs you working in it)</label>
+        </fieldset>
+        <details>
+          <summary>Financing assumptions</summary>
+          <div class="fields">
+            <div><label for="ratePct">Interest rate<span class="hint">% (Prime 7.00% + 2.75%)</span></label><input type="text" inputmode="decimal" autocomplete="off" id="ratePct" name="ratePct" value="9.75"></div>
+            <div><label for="termYears">Term<span class="hint">years</span></label><input type="text" inputmode="decimal" autocomplete="off" id="termYears" name="termYears" value="10"></div>
+            <div><label for="equityPctIn">Equity injection<span class="hint">% of project</span></label><input type="text" inputmode="decimal" autocomplete="off" id="equityPctIn" name="equityPctIn" value="10"></div>
+            <div><label for="ownerSalary">Your salary<span class="hint">$ per year</span></label><input type="text" inputmode="decimal" autocomplete="off" id="ownerSalary" name="ownerSalary" value="90,000"></div>
+            <div><label for="capexReserve">Capex reserve<span class="hint">$ per year</span></label><input type="text" inputmode="decimal" autocomplete="off" id="capexReserve" name="capexReserve"></div>
+            <div><label for="workingCapital">Working capital<span class="hint">$</span></label><input type="text" inputmode="decimal" autocomplete="off" id="workingCapital" name="workingCapital"></div>
+            <div><label for="closingCosts">Closing costs<span class="hint">$</span></label><input type="text" inputmode="decimal" autocomplete="off" id="closingCosts" name="closingCosts"></div>
+            <div><label for="robsFee">ROBS setup fee<span class="hint">$</span></label><input type="text" inputmode="decimal" autocomplete="off" id="robsFee" name="robsFee"></div>
+            <div><label for="sellerNote">Seller note<span class="hint">$</span></label><input type="text" inputmode="decimal" autocomplete="off" id="sellerNote" name="sellerNote"></div>
+            <div><label for="assumedDebt">Debt assumed<span class="hint">$ balance</span></label><input type="text" inputmode="decimal" autocomplete="off" id="assumedDebt" name="assumedDebt"></div>
+            <div><label for="assumedDebtAnnualPayment">Assumed debt payment<span class="hint">$ per year</span></label><input type="text" inputmode="decimal" autocomplete="off" id="assumedDebtAnnualPayment" name="assumedDebtAnnualPayment"></div>
+          </div>
+          <label class="check"><input type="checkbox" id="sellerNoteStandby" name="sellerNoteStandby"> Seller note on full standby for the life of the loan</label>
+        </details>
+        <div class="row mt">
+          <button type="reset" class="btn-secondary" id="reset">Clear</button>
+        </div>
+      </form>
+      <section class="sticky" aria-labelledby="result-title">
+        <div class="card" id="result" aria-live="polite">
+          <h2 id="result-title">Verdict</h2>
+          <p class="empty" id="result-empty">Enter an asking price and SDE or EBITDA to see the verdict.</p>
+          <div id="result-body" hidden></div>
+          <p class="notice">Not legal or financial advice.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="foot">
+    <p>Not legal or financial advice. Verify current SBA rules, rates and VetCert eligibility with a lender, a ROBS provider and an attorney. Federal data from USAspending.gov.</p>
+  </footer>
+  <script type="module" src="/js/ui.js"></script>
+  <script type="module" src="/js/analyzer.js"></script>
+</body>
+</html>
