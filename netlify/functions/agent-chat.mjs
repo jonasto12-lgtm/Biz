@@ -3,7 +3,7 @@
 import { error, readJson, requireMethod, env } from "./_lib/http.mjs";
 import { requireSuperAdmin } from "./_lib/auth.mjs";
 import { hit } from "./_lib/ratelimit.mjs";
-import { findAgent, buildParams, sanitizeMessages, readProposal, client } from "./_lib/claude.mjs";
+import { findAgent, buildParams, sanitizeMessages, readProposal, client, describeError } from "./_lib/claude.mjs";
 import { isAllowedPath } from "./_lib/allowlist.mjs";
 import { getFile, githubConfigured } from "./_lib/github.mjs";
 import { createProposal } from "./_lib/proposals.mjs";
@@ -61,7 +61,8 @@ export async function handle(req, fetchImpl = fetch, anthropic = null) {
         }
         send({ t: "done" });
       } catch (e) {
-        send({ t: "error", v: e?.status === 429 ? "Claude API rate limit hit. Wait a minute." : "The agent could not answer right now." });
+        console.error("agent-chat failed", e?.status, e?.message);
+        send({ t: "error", v: describeError(e) });
       } finally {
         controller.close();
       }

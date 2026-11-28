@@ -80,3 +80,16 @@ export function readProposal(message) {
   if (typeof i.path !== "string" || typeof i.content !== "string" || typeof i.summary !== "string") return { invalid: true };
   return { path: i.path, content: i.content, summary: i.summary };
 }
+
+/** Turn an API or GitHub failure into a message the owner can act on. Never includes keys. */
+export function describeError(e) {
+  const status = e?.status;
+  const apiMsg = String(e?.error?.error?.message || e?.message || "").replace(/sk-ant-[\w-]+/g, "[key]").slice(0, 300);
+  if (status === 401) return "Claude API rejected the key (401). Re-paste ANTHROPIC_API_KEY in Netlify (Production value) and redeploy.";
+  if (status === 403) return "Claude API key has no access (403). Check the key's workspace in console.anthropic.com.";
+  if (status === 429) return "Claude API rate limit hit. Wait a minute.";
+  if (status === 400 && /credit|billing|balance/i.test(apiMsg)) return "Your Anthropic account needs credits. Add them under console.anthropic.com > Billing.";
+  if (status === 404) return `Claude API says the model was not found (404): ${apiMsg}`;
+  if (status) return `Claude API error ${status}: ${apiMsg}`;
+  return `The agent could not answer: ${apiMsg || "unknown error"}`;
+}

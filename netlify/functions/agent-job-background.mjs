@@ -2,7 +2,7 @@
 // Idempotent: Netlify retries failed background runs, so an existing finished job is not run twice.
 import { prepare } from "./agent-chat.mjs";
 import { store } from "./_lib/store.mjs";
-import { buildParams, readProposal, client } from "./_lib/claude.mjs";
+import { buildParams, readProposal, client, describeError } from "./_lib/claude.mjs";
 import { createProposal } from "./_lib/proposals.mjs";
 
 const validId = (id) => typeof id === "string" && /^[0-9a-f-]{36}$/.test(id);
@@ -33,7 +33,8 @@ export async function handle(req, fetchImpl = fetch, anthropic = null) {
     }
     await jobs.setJSON(key, { status: "done", agent: ctx.agent.slug, text, proposal, error: problem, finishedAt: new Date().toISOString() });
   } catch (e) {
-    await jobs.setJSON(key, { status: "failed", agent: ctx.agent.slug, error: "The job failed. Try again.", finishedAt: new Date().toISOString() });
+    console.error("agent-job failed", e?.status, e?.message);
+    await jobs.setJSON(key, { status: "failed", agent: ctx.agent.slug, error: describeError(e), finishedAt: new Date().toISOString() });
   }
 }
 
