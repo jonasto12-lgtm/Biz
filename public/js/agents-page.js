@@ -18,11 +18,13 @@ function bubble(role, text) {
 
 async function load(session) {
   consoleEl.hidden = true;
+  document.getElementById("agents-error")?.remove();
   if (!session) return;
   const res = await authFetch("/api/agents");
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    $("auth-box").insertAdjacentHTML("beforeend", `<p class="msg error">${esc(data.error || "Could not load agents.")}${res.status === 403 ? " New accounts start as plain users; promote yours with supabase/manual/promote-super-admin.sql, then reload." : ""}</p>`);
+    document.getElementById("agents-error")?.remove();
+    $("auth-box").insertAdjacentHTML("beforeend", `<p class="msg error" id="agents-error">${esc(data.error || "Could not load agents.")}${res.status === 403 ? " New accounts start as plain users; promote yours with supabase/manual/promote-super-admin.sql, then reload." : ""}</p>`);
     return;
   }
   agents = data.agents;
