@@ -81,6 +81,10 @@ test("agents page shows the sign-in gate, never the agent list", async () => {
   await page.goto(url + "/agents.html");
   await page.getByText(/Login is not configured yet|Sign in/).first().waitFor();
   assert.equal(await page.locator("#console").isHidden(), true);
+  await page.getByRole("heading", { name: "Meet the team" }).waitFor();
+  await page.locator("#team-list li").nth(15).waitFor();
+  assert.equal(await page.locator("#team-list li").count(), 16);
+  assert.doesNotMatch(await page.locator("#team").innerText(), /You are |<file path=/, "no prompts leak");
   await page.close();
 });
 

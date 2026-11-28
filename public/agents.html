@@ -33,6 +33,11 @@
     <h1>Agent Console</h1>
     <p class="lede">Chat with the team that built this app. An agent can propose a code change; nothing reaches GitHub until you review the diff and click Approve, which commits to main and redeploys the site. Super admin only.</p>
     <div class="card" id="auth-box"></div>
+    <section class="card" id="team" aria-labelledby="team-title">
+      <h2 id="team-title">Meet the team</h2>
+      <p class="muted">These 16 AI agents designed, built, reviewed and tested this app. Kai plans the work, each expert builds its part, a peer reviews it and Quinn gates every release on tests. Their job descriptions, skills and knowledge are in the <a href="https://github.com/jonasto12-lgtm/Biz/tree/main/.claude/agents" rel="noopener noreferrer" target="_blank">GitHub repo</a>.</p>
+      <ul class="agent-list" id="team-list"></ul>
+    </section>
     <div id="console" hidden>
       <div class="grid">
         <section class="card" aria-labelledby="agents-title">

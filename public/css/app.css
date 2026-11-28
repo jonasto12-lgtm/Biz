@@ -92,6 +92,7 @@ td.num, th.num { text-align: right; }
 .agent-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .agent-list button { width: 100%; justify-content: flex-start; text-align: left; flex-direction: column; align-items: flex-start; padding: 10px 12px; min-height: 64px; background: var(--surface); border: 1px solid var(--border); color: var(--text); }
 .agent-list button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.agent-card { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
 .agent-list .meta { font-weight: 400; font-size: .8rem; color: var(--muted); }
 .chatlog { display: flex; flex-direction: column; gap: 10px; max-height: 55vh; overflow: auto; padding: 4px; }
 .msg { padding: 10px 12px; border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }

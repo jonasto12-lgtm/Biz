@@ -16,8 +16,17 @@ function bubble(role, text) {
   return div;
 }
 
+async function showTeam() {
+  try {
+    const team = await (await fetch("/team.json")).json();
+    $("team-list").innerHTML = team.map((a) => `<li><div class="agent-card"><span><strong>${esc(a.name)}</strong> · ${esc(a.slug)}</span><span class="meta">${esc(a.model)} · ${esc(a.description)}</span></div></li>`).join("");
+  } catch { $("team").hidden = true; }
+}
+showTeam();
+
 async function load(session) {
   consoleEl.hidden = true;
+  $("team").hidden = false;
   document.getElementById("agents-error")?.remove();
   if (!session) return;
   const res = await authFetch("/api/agents");
@@ -28,6 +37,7 @@ async function load(session) {
     return;
   }
   agents = data.agents;
+  $("team").hidden = true;
   $("ready").textContent = `${agents.length} agents. Claude API ${data.ready.claude ? "connected" : "not set (add ANTHROPIC_API_KEY)"}; GitHub ${data.ready.github ? "connected" : "not set (add GITHUB_TOKEN)"}.`;
   list.innerHTML = agents.map((a) => `<li><button type="button" aria-pressed="false" data-slug="${esc(a.slug)}"><span><strong>${esc(a.name)}</strong> · ${esc(a.slug)}</span><span class="meta">${esc(a.model)} (${esc(a.modelId)}) · ${esc(a.personality)}</span></button></li>`).join("");
   list.querySelectorAll("button").forEach((b) => (b.onclick = () => pick(b.dataset.slug)));

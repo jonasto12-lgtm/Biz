@@ -1,7 +1,7 @@
 // Service worker: cache-first app shell (analyzer works offline), network-first GovCon, never cache auth or agents.
-const CACHE_VERSION = "dealanalyzer-v1";
+const CACHE_VERSION = "dealanalyzer-v2";
 const SHELL = [
-  "/", "/index.html", "/deals.html", "/how-it-works.html", "/resources.html", "/offline.html", "/agents.html",
+  "/", "/index.html", "/deals.html", "/how-it-works.html", "/resources.html", "/offline.html", "/agents.html", "/team.json",
   "/css/app.css", "/js/ui.js", "/js/analyzer.js", "/js/scoring.js", "/js/sba.js", "/js/govcon-rating.js", "/js/auth.js", "/js/deals-page.js", "/js/agents-page.js", "/js/diff.js",
   "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png",
 ];
